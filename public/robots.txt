@@ -1,0 +1,6 @@
+# robots.txt — crawl everything, point at the sitemap.
+# (GitHub Pages serves this from the site root; public/ copies it into docs/.)
+User-agent: *
+Allow: /
+
+Sitemap: https://me-digital.io/sitemap.xml

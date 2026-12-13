@@ -8,8 +8,8 @@ cd "$(dirname "$0")"
 OUT=dist/it-consultant/browser
 DEST=docs
 
-echo ">> building"
-pnpm build >/dev/null
+echo ">> building (prerendered: per-route HTML so crawlers see real content)"
+pnpm exec ng build --prerender >/dev/null
 
 echo ">> deploying to $DEST/ (clean, so stale chunks don't linger)"
 rm -rf "$DEST"

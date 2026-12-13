@@ -24,6 +24,8 @@ export class ScrollManager implements OnDestroy {
   });
 
   private onNavigate(): void {
+    // SSR/prerender guard: scroll position is meaningless in Node.
+    if (typeof window === 'undefined') return;
     const hash = this.router.url.split('#')[1];
     if (hash) {
       this.scrollToSection(decodeURIComponent(hash));

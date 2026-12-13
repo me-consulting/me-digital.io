@@ -17,6 +17,9 @@ export class Reveal implements OnInit, OnDestroy {
   private io?: IntersectionObserver;
 
   ngOnInit(): void {
+    // SSR/prerender guard: no window in Node — and the base CSS already keeps
+    // elements visible, so a static build simply ships the visible state.
+    if (typeof window === 'undefined') return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce || typeof IntersectionObserver === 'undefined') return;
     const node = this.el.nativeElement;
