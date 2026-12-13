@@ -8,6 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "legal": "vitest run src/app/content.legal.spec.ts",
+    "test:prerender": "node scripts/check-prerender.mjs",
     "test:e2e": "playwright test",
     "serve:ssr:it-consultant": "node dist/it-consultant/server/server.mjs"
   },
