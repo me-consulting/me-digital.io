@@ -50,6 +50,19 @@ const home = readFileSync(join(browser, 'index.html'), 'utf8');
 ok('home has stat counters', html_has(home, 'stat__value'));
 ok('home has nav + footer', html_has(home, 'app-nav') && html_has(home, 'app-footer'));
 
+// SEO head assets must survive into the prerendered output.
+ok('home preloads the LCP font', html_has(home, 'rel="preload"') && html_has(home, 'SpaceGrotesk-latin-wght-normal.woff2'));
+const ld = home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+ok('home has JSON-LD', Boolean(ld));
+if (ld) {
+  let parsed = null;
+  try { parsed = JSON.parse(ld[1]); } catch { /* invalid JSON — report below */ }
+  ok('JSON-LD is valid JSON', parsed !== null);
+  ok('JSON-LD is ProfessionalService with NAP',
+    parsed?.['@type'] === 'ProfessionalService' && parsed?.address?.streetAddress === 'Madenstr. 29'
+    && parsed?.telephone === '+49 711 12893038');
+}
+
 const services = readFileSync(join(browser, 'services', 'index.html'), 'utf8');
 ok('services has service cards', (services.match(/class="service"/g) ?? []).length >= 1);
 
