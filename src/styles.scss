@@ -228,6 +228,115 @@
   --heading-glow: none; /* light base: skip the neon text-glow, it would muddy */
 }
 
+/* ---------- GRAPHITE theme family — the current default ----------
+   "Graphit & Signal": a cool graphite base (neither warm nor violet), ONE
+   cool signal-teal accent used sparingly, hairline borders, sharper radii
+   and neutral depth shadows. Deliberately NO neon, NO glow, NO grid, NO
+   gradient text — the anti-AI-slop look: restraint reads as engineered, not
+   generated. The BUTTON is the identical bright-teal fill with dark ink in
+   BOTH variants — that sameness is what makes light and dark read as one
+   family. Selected by <html data-theme="graphite"> / "graphite-light".
+   Placed AFTER the GTA blocks so an explicit choice always wins. */
+:root[data-theme='graphite'] {
+  /* Surfaces — cool graphite, faintly blue-neutral */
+  --bg: #0b0d11;
+  --bg-alt: #10131a;      /* section band            */
+  --surface: #151922;     /* elevated cards          */
+  --ink: #f1f4f9;         /* cool off-white text     */
+  --muted: #9aa4b2;       /* steel-gray secondary    */
+  --border: #242b38;      /* visible hairline        */
+  --dark: #07090d;        /* footer / CTA band, deeper than --bg */
+
+  /* Signal — one cool teal accent (links, eyebrows, CTA, focus).
+     10.5:1 on the graphite base. */
+  --brand: #2dd4bf;
+  --brand-2: #5eead4;
+  --accent-grad: linear-gradient(135deg, #2dd4bf, #5eead4);
+
+  /* DARK ink on the bright teal: the engineered look AND the only way to
+     pass WCAG AA (white on this teal would fail at ~3.2:1). */
+  --on-accent: #0b0d11;
+  --on-accent-soft: rgba(11, 13, 17, 0.82);
+
+  /* On-dark neutrals — cool, matching the base (not the warm legacy set) */
+  --on-dark: #ffffff;
+  --on-dark-body: #c7ced9;
+  --on-dark-subtle: #8a93a3;
+  --on-dark-soft: rgba(241, 244, 249, 0.85);
+  --on-dark-border: rgba(255, 255, 255, 0.09);
+  --on-dark-chip: rgba(255, 255, 255, 0.13);
+
+  /* Neutral depth instead of a coloured glow */
+  --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  --btn-glow: 0 10px 24px -12px rgba(0, 0, 0, 0.55);
+  --btn-glow-hover: 0 14px 32px -12px rgba(0, 0, 0, 0.65);
+
+  /* Sharper, more engineered corners than the legacy 16px */
+  --radius: 12px;
+  --radius-sm: 8px;
+
+  /* Calm hero: one soft signal wash + one neutral lift. No grid (the GTA
+     family owns that), no heading glow. */
+  --heading-glow: none;
+  --hero-bg:
+    radial-gradient(100% 80% at 82% 0%, color-mix(in srgb, var(--brand) 12%, transparent), transparent),
+    radial-gradient(80% 60% at 8% 12%, rgba(255, 255, 255, 0.04), transparent);
+}
+
+/* ---------- GRAPHITE "day" variant (cool paper white) ----------
+   Same signal-teal BUTTON (identical bright fill + dark ink) on a cool white
+   base (NOT cream — the warm legacy look is deliberately left behind). The
+   footer stays graphite even in light mode: a dark anchor band is part of the
+   modern look. Text-level accents go deeper (same hue!) so every small-text
+   combination stays at WCAG AA on the paper base. */
+:root[data-theme='graphite-light'] {
+  --bg: #fafaf9;
+  --bg-alt: #f1f3f6;      /* cool section band       */
+  --surface: #ffffff;
+  --ink: #14171d;         /* graphite ink            */
+  --muted: #5c6675;       /* steel-gray secondary    */
+  --border: #e3e7ed;      /* cool hairline           */
+  --dark: #0b0d11;        /* graphite footer, same in light mode */
+
+  /* Deeper teal for TEXT on the paper base (5.3:1 — AA). Hue identical to
+     the dark variant; only the lightness moves. */
+  --brand: #0f766e;
+  --brand-2: #0d9488;
+  /* IDENTICAL button/band gradient as the dark variant — one family. */
+  --accent-grad: linear-gradient(135deg, #2dd4bf, #5eead4);
+
+  /* Same dark ink + button as the dark variant (AA ≥ 9.6:1 on the fill). */
+  --on-accent: #0b0d11;
+  --on-accent-soft: rgba(11, 13, 17, 0.82);
+
+  /* The stat counters are gradient TEXT on the page base — the bright teal
+     would be ~1.8:1 on paper (invisible). They get their own deep-teal ramp
+     (≥ 5.2:1, AA-large). Legacy themes don't define it and fall back to
+     --accent-grad (unchanged) — same var(--x, fallback) idiom as --hero-bg. */
+  --stat-grad: linear-gradient(135deg, #0f766e, #115e59);
+
+  --on-dark: #ffffff;
+  --on-dark-body: #c7ced9;
+  --on-dark-subtle: #8a93a3;
+  --on-dark-soft: rgba(241, 244, 249, 0.85);
+  --on-dark-border: rgba(255, 255, 255, 0.09);
+  --on-dark-chip: rgba(255, 255, 255, 0.13);
+
+  --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 24px 60px -20px rgba(15, 23, 42, 0.16);
+  --btn-glow: 0 10px 24px -12px rgba(15, 23, 42, 0.18);
+  --btn-glow-hover: 0 14px 32px -12px rgba(15, 23, 42, 0.26);
+
+  --radius: 12px;
+  --radius-sm: 8px;
+
+  --heading-glow: none;
+  --hero-bg:
+    radial-gradient(100% 80% at 82% 0%, color-mix(in srgb, var(--brand) 8%, transparent), transparent),
+    radial-gradient(80% 60% at 8% 12%, rgba(15, 23, 42, 0.04), transparent);
+}
+
 * {
   box-sizing: border-box;
 }

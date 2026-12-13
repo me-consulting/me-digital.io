@@ -14,15 +14,23 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <!-- Theme: set data-theme before first paint (no flash).
        Priority: 1) ?theme= query param — reach ANY theme incl. hidden ones,
-       e.g. ?theme=dark or ?theme=light (non-destructive: doesn't overwrite the
+       e.g. ?theme=gta or ?theme=light (non-destructive: doesn't overwrite the
        saved choice), 2) the saved toggle choice in localStorage, 3) the OS colour
-       scheme mapped to the current GTA family (dark -> gta, light -> gta-light). -->
+       scheme mapped to the current GRAPHITE family (dark -> graphite,
+       light -> graphite-light). -->
   <script>
     (function () {
       try {
-        var VALID = { light: 1, dark: 1, gta: 1, 'gta-light': 1 };
+        var VALID = { graphite: 1, 'graphite-light': 1, gta: 1, 'gta-light': 1, light: 1, dark: 1 };
         // theme-color for the mobile browser chrome, per theme.
-        var CHROME = { light: '#f7f3ec', dark: '#16130e', gta: '#0a0612', 'gta-light': '#f6f1fb' };
+        var CHROME = {
+          graphite: '#0b0d11',
+          'graphite-light': '#fafaf9',
+          gta: '#0a0612',
+          'gta-light': '#f6f1fb',
+          light: '#f7f3ec',
+          dark: '#16130e',
+        };
         var t = null;
         // 1) URL query param wins — the way to reach hidden themes.
         try {
@@ -34,9 +42,9 @@
           var s = localStorage.getItem('theme');
           if (VALID[s]) t = s;
         }
-        // 3) then the OS colour scheme, mapped to the current (GTA) theme family.
+        // 3) then the OS colour scheme, mapped to the current (GRAPHITE) family.
         if (!t) {
-          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'gta' : 'gta-light';
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'graphite' : 'graphite-light';
         }
         document.documentElement.setAttribute('data-theme', t);
         var meta = document.querySelector('meta[name="theme-color"]');

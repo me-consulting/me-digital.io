@@ -2,29 +2,29 @@ import { Component, signal, computed } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { site } from '../content';
 
-type Theme = 'light' | 'dark' | 'gta' | 'gta-light';
+type Theme = 'graphite' | 'graphite-light' | 'gta' | 'gta-light' | 'light' | 'dark';
 
 /**
  * Theme configuration — the single source of truth for what the toggle offers.
  *
- * INCLUDE_LEGACY = false HIDES the original warm light/dark themes from the
- * toggle (their CSS stays in styles.scss, fully intact) and shows only the GTA
- * family. Flip it to `true` to restore the original 4-theme cycle — nothing else
- * changes.
+ * The toggle cycles the GRAPHITE family — the current default ("Graphit &
+ * Signal": cool graphite base + one signal-orange accent). Every other theme
+ * stays fully defined in styles.scss and is reachable via the ?theme= URL
+ * param (?theme=gta, ?theme=light, …); nothing was deleted.
  *
- * To ship "just one GTA theme" instead of two, use:
- *     const THEMES: Theme[] = ['gta'];
+ * To ship "just one theme" instead of two, use:
+ *     const THEMES: Theme[] = ['graphite'];
  * The toggle auto-hides itself when only one theme is listed.
  *
  * NOTE: the no-flash default in index.html must stay in sync with DEFAULT_THEME.
  */
 const INCLUDE_LEGACY = false;
 const THEMES: Theme[] = INCLUDE_LEGACY
-  ? ['light', 'dark', 'gta', 'gta-light']
-  : ['gta', 'gta-light'];
+  ? ['graphite', 'graphite-light', 'gta', 'gta-light', 'light', 'dark']
+  : ['graphite', 'graphite-light'];
 
-const DARK_THEMES = new Set<Theme>(['dark', 'gta']);
-const DEFAULT_THEME: Theme = 'gta';
+const DARK_THEMES = new Set<Theme>(['dark', 'gta', 'graphite']);
+const DEFAULT_THEME: Theme = 'graphite';
 
 @Component({
   selector: 'app-nav',
@@ -61,6 +61,8 @@ export class Nav {
       dark: 'Zum dunklen Design wechseln',
       gta: 'Zum Neon-Design wechseln',
       'gta-light': 'Zum hellen Neon-Design wechseln',
+      graphite: 'Zum hellen Graphit-Design wechseln',
+      'graphite-light': 'Zum dunklen Graphit-Design wechseln',
     };
     return labels[next];
   };
@@ -89,12 +91,18 @@ export class Nav {
 }
 
 /** Read the theme the no-flash script already set on <html>, accepting any known
-    theme (so a stored legacy theme still applies on load) and falling back to the
-    primary theme for anything unrecognised. */
+    theme (graphite family, GTA family, legacy light/dark — so a stored choice
+    still applies on load) and falling back to the primary theme for anything
+    unrecognised. */
 function readStoredTheme(): Theme {
   if (typeof document === 'undefined') return DEFAULT_THEME;
   const t = document.documentElement.dataset['theme'];
-  return t === 'gta' || t === 'gta-light' || t === 'dark' || t === 'light'
+  return t === 'graphite' ||
+    t === 'graphite-light' ||
+    t === 'gta' ||
+    t === 'gta-light' ||
+    t === 'dark' ||
+    t === 'light'
     ? (t as Theme)
     : DEFAULT_THEME;
 }

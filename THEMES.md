@@ -13,15 +13,21 @@ Selected by `<html data-theme="…">`. All four are fully defined in `src/styles
 
 | Key         | Look                              | Base (page)      | Brand gradient             |
 |-------------|-----------------------------------|------------------|----------------------------|
+| `graphite`  | **Graphit & Signal (DEFAULT)** — cool graphite + one signal-teal accent, no glow | graphite `#0b0d11` | signal teal `#2dd4bf → #5eead4` (button IDENTICAL in both variants) |
+| `graphite-light` | Same teal button on cool paper white (NOT cream); graphite footer band; deeper teal for text | paper `#fafaf9` | button = dark variant; stat-text ramp `#0f766e → #115e59` |
 | `light`     | Warm copper / cream (legacy)      | cream `#f7f3ec`   | copper → amber             |
 | `dark`      | Warm anthracite (legacy)          | near-black `#16130e` | brighter copper → amber |
 | `gta`       | GTA VI / "sunset Vice City"       | dusk `#0a0612`    | magenta → orange → violet  |
 | `gta-light` | Same neon, sunlit                 | lavender `#f6f1fb`| magenta → orange → violet  |
 
-- `light` + `dark` are the **original** warm-copper themes.
-- `gta` + `gta-light` are the **new neon family** (default = `gta`).
-- The neon palette is a "sunset Vice City" look (not Rockstar's assets): a
-  near-black dusk base, a magenta→orange→violet gradient, one teal signal accent.
+- `graphite` + `graphite-light` are the **current default family** — "Graphit &
+  Signal": restraint instead of neon (no glow, no grid, no gradient text), one
+  sharp accent, hairline borders, sharper radii, WCAG-AA-checked colour pairs.
+- `light` + `dark` are the **original** warm-copper themes (parameter-only).
+- `gta` + `gta-light` are the **neon try-out family** (parameter-only): a
+  "sunset Vice City" look (not Rockstar's assets).
+- ALL six stay fully defined — none was deleted; reach any of them with
+  `?theme=<key>` (see below).
 
 ## How a theme is chosen (precedence, highest first)
 
@@ -30,8 +36,8 @@ Selected by `<html data-theme="…">`. All four are fully defined in `src/styles
    (This is how the hidden legacy themes stay reachable.) See the no-flash script
    in `src/index.html`.
 2. **Saved toggle choice** — `localStorage` key **`theme`**.
-3. **OS `prefers-color-scheme`** — dark OS → `gta`, light OS → `gta-light`
-   (mapped to the neon family, because the legacy themes are hidden).
+3. **OS `prefers-color-scheme`** — dark OS → `graphite`, light OS → `graphite-light`
+   (mapped to the current default family).
 
 The `<html data-theme>` is set by an **inline script in `src/index.html` *before
 first paint***, so there is no theme flash on load.
@@ -42,17 +48,17 @@ first paint***, so there is no theme flash on load.
 
 | Setting              | Value (current)            | What it controls                          |
 |----------------------|----------------------------|-------------------------------------------|
-| `INCLUDE_LEGACY`     | `false`                    | `true` → legacy `light`/`dark` re-join the cycle |
-| `THEMES`             | `['gta', 'gta-light']`     | the themes the toggle cycles through       |
-| `DEFAULT_THEME`      | `'gta'`                    | first-visit theme (must match index.html)  |
-| `DARK_THEMES`        | `Set(['dark', 'gta'])`     | which keys show the **sun** icon (night variants) |
+| `INCLUDE_LEGACY`     | `false`                    | `true` → gta + legacy `light`/`dark` re-join the cycle |
+| `THEMES`             | `['graphite', 'graphite-light']` | the themes the toggle cycles through |
+| `DEFAULT_THEME`      | `'graphite'`               | first-visit theme (must match index.html)  |
+| `DARK_THEMES`        | `Set(['dark', 'gta', 'graphite'])` | which keys show the **sun** icon (night variants) |
 | `showToggle`         | `THEMES.length > 1`        | the toggle auto-hides with a single theme  |
 | `isDark`             | `DARK_THEMES.has(theme)`   | drives the sun/moon icon                   |
 
 **One-line restores / variants:**
-- Restore the original 4-theme cycle: `INCLUDE_LEGACY = true` in `nav.ts`.
-- Ship *one* GTA theme (no toggle): `const THEMES: Theme[] = ['gta'];` — the toggle
-  hides itself automatically.
+- Cycle every theme (6): `INCLUDE_LEGACY = true` in `nav.ts`.
+- Ship *one* theme (no toggle): `const THEMES: Theme[] = ['graphite'];` — the
+  toggle hides itself automatically.
 
 ## Token map — where to edit what
 
@@ -76,28 +82,29 @@ overrides only what changes.)
 | `--shadow` / `--shadow-lg` | card drop shadows                       |
 
 **Theme-invariant tokens** (defined once in `:root`, inherited by every theme):
-`--on-accent*`, `--on-dark*`, `--btn-light-*`, `--danger`, `--font*`, `--radius*`,
-`--gap`, and the primary-button glow (below). A theme overrides any of these only
-when its `--dark` / gradient differs.
+`--on-accent*`, `--on-dark*`, `--btn-light-*`, `--danger`, `--font*`, `--gap`,
+the corner radii and the primary-button glow. A theme overrides any of these
+when its look differs — the `graphite` family, for example, sharpens the radii
+(12/8px) and swaps the coloured button glow for neutral depth shadows.
 
-### GTA-only flourish tokens
+### Flourish tokens — per family
 
-Defined **only** in the `gta` / `gta-light` blocks and consumed elsewhere as
+Defined **only** in the family blocks that use them and consumed elsewhere as
 `var(--token, fallback)` — the fallback reproduces the original value, so
 `light` / `dark` stay pixel-identical:
 
 | Token          | What it does                                  | How to tune                              |
 |----------------|-----------------------------------------------|------------------------------------------|
-| `--hero-grid`  | faint synthwave "digital horizon" texture     | `--grid-line` alpha (**`0` = grid off**), `--grid-size` (px cell) |
-| `--hero-bg`    | hero background wash + the grid               | the two `radial-gradient` `color-mix` %s |
-| `--heading-glow` | soft glow behind big headings (dark only)   | `0 0 22px color-mix(…)` or `none`        |
-| `--btn-glow`   | **shared** primary-button glow (all themes)   | see note below                           |
+| `--hero-grid`  | faint synthwave "digital horizon" texture (gta only) | `--grid-line` alpha (**`0` = grid off**), `--grid-size` (px cell) |
+| `--hero-bg`    | hero background wash (+ the gta grid)         | the `radial-gradient` `color-mix` %s — graphite keeps it to one soft signal wash |
+| `--stat-grad`  | stat-counter gradient TEXT (graphite-light deep ramp; all others fall back to `--accent-grad`) | keep ≥ 4.5:1 (AA-large) on the page base |
+| `--heading-glow` | soft glow behind big headings (gta dark only; graphite = `none`) | `0 0 22px color-mix(…)` or `none` |
+| `--btn-glow`   | primary-button shadow (all themes)            | graphite overrides it with neutral depth — no coloured glow |
 
-> **Primary-button glow is intentionally ONE shared style** — defined a single time
-> in `:root` and inherited by every theme, with **no per-theme exceptions**. The
-> glow colour tracks `--brand` (so it glows the right hue per theme) but the
-> *shape and strength are identical everywhere*. To make it louder or softer, edit
-> `--btn-glow` / `--btn-glow-hover` **once in `:root`** — it applies to all themes.
+> **Primary-button glow:** the legacy `light`/`dark` themes share ONE glow style
+> (defined in `:root`, colour tracks `--brand`). The `graphite` family
+> deliberately overrides `--btn-glow`/`--btn-glow-hover` with neutral shadows —
+> restraint is the point. Edit per family, not globally.
 
 ## Add or edit a theme
 

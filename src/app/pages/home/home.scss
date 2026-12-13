@@ -58,7 +58,9 @@
   font-size: 2rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums; /* keep digit widths stable while counting up */
-  background: var(--accent-grad);
+  /* Gradient TEXT must contrast the PAGE base: graphite-light defines its own
+     deep ramp (--stat-grad); every other theme falls back to --accent-grad. */
+  background: var(--stat-grad, var(--accent-grad));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
