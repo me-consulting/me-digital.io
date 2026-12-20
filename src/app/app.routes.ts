@@ -4,7 +4,7 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
-    title: 'Start — ME Digital',
+    title: 'ME Digital — Software, die Geschäftsprozesse erleichtert',
   },
   {
     path: 'services',
