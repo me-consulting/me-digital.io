@@ -1,18 +1,21 @@
-/* Self-hosted variable fonts — no third-party / Google Fonts request. */
+/* Self-hosted variable fonts — no third-party / Google Fonts request.
+   Deliberately NOT the AI-convergence faces (Inter, Space Grotesk, Roboto,
+   …): Bricolage Grotesque (display) + Schibsted Grotesk (text) give the
+   site a voice of its own. Both latin-subset variable woff2, self-hosted. */
 @font-face {
-  font-family: 'Inter';
+  font-family: 'Bricolage Grotesque';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 200 800;
   font-display: swap;
-  src: url('/fonts/Inter-wght-normal.woff2') format('woff2');
+  src: url('/fonts/BricolageGrotesque-wght-normal.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Space Grotesk';
+  font-family: 'Schibsted Grotesk';
   font-style: normal;
-  font-weight: 300 700;
+  font-weight: 400 900;
   font-display: swap;
-  src: url('/fonts/SpaceGrotesk-latin-wght-normal.woff2') format('woff2');
+  src: url('/fonts/SchibstedGrotesk-wght-normal.woff2') format('woff2');
 }
 
 /* ============================================================
@@ -21,26 +24,30 @@
    ============================================================ */
 
 :root {
-  /* Brand — warm copper palette (ckr-inspired) */
-  --brand: #b8732e;        /* copper  */
-  --brand-2: #d98e3d;      /* amber   */
-  --accent-grad: linear-gradient(135deg, var(--brand), var(--brand-2));
+  /* Brand — cool signal teal ("Graphit & Signal" is the BASE palette now;
+     the warm copper/cream look moved to the hidden [theme='light'] block). */
+  --brand: #0f766e;        /* deep teal (text, AA on paper) */
+  --brand-2: #0d9488;      /* teal                */
+  --accent-grad: linear-gradient(135deg, #2dd4bf, #5eead4);
 
-  /* Surfaces — warm cream base, white cards */
-  --bg: #f7f3ec;           /* cream         */
-  --bg-alt: #f1e8da;       /* section band  */
+  /* Surfaces — cool paper base, white cards (deliberately NOT cream) */
+  --bg: #fafaf9;           /* cool paper        */
+  --bg-alt: #f1f3f6;       /* section band      */
   --surface: #ffffff;
-  --ink: #1c1a17;          /* warm anthracite */
-  --muted: #6b6157;        /* warm gray text  */
-  --border: #e8dfd1;
-  --dark: #171410;         /* warm dark/footer */
+  --ink: #14171d;          /* graphite ink      */
+  --muted: #5c6675;        /* steel-gray text   */
+  --border: #e3e7ed;
+  --dark: #0b0d11;         /* graphite footer   */
+
+  /* Deep-teal ramp for gradient TEXT on the paper base (AA-large). */
+  --stat-grad: linear-gradient(135deg, #0f766e, #115e59);
 
   /* On-dark / on-accent — THEME-INVARIANT. These are read on --dark surfaces and on
      the accent gradient, which exist in every theme, so they are defined once here.
      A theme can override any of them when its --dark / gradient differs (see the
      [data-theme='gta'] block, which flips --on-accent to dark for the bright neon). */
-  --on-accent: #ffffff;                        /* text/icons on the accent gradient */
-  --on-accent-soft: rgba(255, 255, 255, 0.9); /* soft text on the accent gradient */
+  --on-accent: #0b0d11;                       /* dark ink on the bright teal (AA) */
+  --on-accent-soft: rgba(11, 13, 17, 0.82);   /* soft text on the accent gradient */
   --on-dark: #ffffff;                          /* strong text on --dark surfaces */
   --on-dark-body: #cbd5e1;                     /* body text on --dark (footer)     */
   --on-dark-subtle: #94a3b8;                   /* muted text on --dark             */
@@ -57,22 +64,21 @@
   --danger: #e5484d;                          /* form-error red */
 
   /* Type */
-  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica,
-    Arial, sans-serif;
-  --font-display: 'Space Grotesk', 'Inter', system-ui, -apple-system,
-    'Segoe UI', sans-serif;
+  --font: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Schibsted Grotesk', system-ui,
+    -apple-system, 'Segoe UI', sans-serif;
 
   /* Rhythm */
-  --radius: 16px;
-  --radius-sm: 10px;
-  --shadow: 0 10px 30px -12px rgba(40, 30, 15, 0.14);
-  --shadow-lg: 0 24px 60px -20px rgba(40, 30, 15, 0.24);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 24px 60px -20px rgba(15, 23, 42, 0.16);
   /* Primary-button glow — defined ONCE here and inherited by every theme, so the
-     primary CTA is identical in light/dark/gta/gta-light. The colour tracks
-     --brand (right hue per theme) but the shape/strength is shared: one style,
-     no per-theme exceptions. Tune the value here; it applies everywhere. */
-  --btn-glow: 0 12px 28px -12px color-mix(in srgb, var(--brand) 32%, transparent);
-  --btn-glow-hover: 0 16px 34px -12px color-mix(in srgb, var(--brand) 42%, transparent);
+     primary CTA is identical across the family. The colour tracks --brand (right
+     hue per theme) but the shape/strength is shared: one style, no per-theme
+     exceptions. Tune the value here; it applies everywhere. */
+  --btn-glow: 0 10px 24px -12px rgba(15, 23, 42, 0.18);
+  --btn-glow-hover: 0 14px 32px -12px rgba(15, 23, 42, 0.26);
   --maxw: 1160px;
   --gap: 1.5rem;
 }
@@ -98,20 +104,49 @@
   --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.65);
 }
 
-/* Respect an explicit OS colour-scheme change when the user hasn't chosen one. */
+/* ---------- LIGHT theme (warm copper / cream — legacy, hidden) ----------
+   The original warm palette, kept reachable via ?theme=light. The cool
+   "Graphit & Signal" family above is the base/default now. --stat-grad is
+   reset to `initial` so the stat counters fall back to --accent-grad (copper)
+   exactly like before the base swap. */
+:root[data-theme='light'] {
+  --brand: #b8732e;
+  --brand-2: #d98e3d;
+  --accent-grad: linear-gradient(135deg, var(--brand), var(--brand-2));
+  --bg: #f7f3ec;
+  --bg-alt: #f1e8da;
+  --surface: #ffffff;
+  --ink: #1c1a17;
+  --muted: #6b6157;
+  --border: #e8dfd1;
+  --dark: #171410;
+  --on-accent: #ffffff;
+  --on-accent-soft: rgba(255, 255, 255, 0.9);
+  --stat-grad: initial;
+  --shadow: 0 10px 30px -12px rgba(40, 30, 15, 0.14);
+  --shadow-lg: 0 24px 60px -20px rgba(40, 30, 15, 0.24);
+  --btn-glow: 0 12px 28px -12px color-mix(in srgb, var(--brand) 32%, transparent);
+  --btn-glow-hover: 0 16px 34px -12px color-mix(in srgb, var(--brand) 42%, transparent);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+/* Respect an explicit OS colour-scheme change when the no-flash script has not
+   run (JS disabled): map straight to the default GRAPHITE dark family. Scoped
+   :not([data-theme]) so it can never interfere with an explicit choice. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: #16130e;
-    --bg-alt: #1e1a13;
-    --surface: #211c15;
-    --ink: #f2ece1;
-    --muted: #a79c8b;
-    --border: #332c22;
-    --dark: #0e0c08;
-    --brand: #d98e3d;
-    --brand-2: #eaa963;
-    --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
-    --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.65);
+  :root:not([data-theme]) {
+    --bg: #0b0d11;
+    --bg-alt: #10131a;
+    --surface: #151922;
+    --ink: #f1f4f9;
+    --muted: #9aa4b2;
+    --border: #242b38;
+    --dark: #07090d;
+    --brand: #2dd4bf;
+    --brand-2: #5eead4;
+    --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
   }
 }
 
@@ -545,8 +580,9 @@ img {
   box-shadow: var(--shadow-lg);
 }
 .card__icon {
-  font-size: 1.8rem;
-  margin-bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--brand);
 }
 .card__title {
   font-size: 1.15rem;

@@ -62,7 +62,7 @@ export const site = {
   owner: 'ME Digital',
   role: 'Consulting & Software-Entwicklung',
   // Kurze, menschliche Unterzeile, die unter dem Namen in der Navigation steht.
-  kicker: 'Frontend, KI & Full-Stack für wachsende Unternehmen',
+  kicker: 'Software, die Geschäftsprozesse erleichtert — von der Anforderung bis zum Betrieb',
   // Kontakt — bitte echte Angaben eintragen.
   // E-Mail (Domain-Postfach aktiv).
   email: 'mail@me-digital.io',
@@ -88,10 +88,9 @@ export const site = {
 
   // ── Landing-Hero ────────────────────────────────────────────────────────────
   hero: {
-    eyebrow: 'IT-Consulting & Software-Entwicklung',
     headline: 'Software, die hält — und weiterbringt.',
     sub:
-      'Wir entwickeln moderne Frontends und bringen KI da ein, wo sie wirklich wirkt — full-stack, praxisnah und ohne Vendor-Lock-in. Klare Beratung, verlässliche Umsetzung.',
+      'Wir machen Ihre Geschäftsprozesse mit Software leichter: von der Anforderungsklärung über Entwicklung und Testing bis zu CI/CD-Pipelines und Betrieb — und bringen agentische KI da ein, wo sie wirklich wirkt.',
     ctaPrimary: 'Kontakt aufnehmen',
     ctaSecondary: 'Leistungen ansehen',
   },
@@ -100,7 +99,7 @@ export const site = {
   stats: [
     { value: '20+', label: 'Jahre Erfahrung' },
     { value: '35+', label: 'Projekte umgesetzt' },
-    { value: 'Frontend & KI', label: 'unser Fokus' },
+    { value: 'Agentische KI', label: 'unser Fokus' },
     { value: 'Full-Stack', label: 'vom Backend bis zur Oberfläche' },
   ],
 
@@ -113,13 +112,13 @@ export const site = {
     },
     {
       icon: 'focus',
-      title: 'Fokus auf Frontend & KI',
+      title: 'Fokus auf Frontend & agentische KI',
       text: 'Zwei Schwerpunkte, in denen wir stark sind — und Full-Stack, wenn das Projekt es verlangt.',
     },
     {
       icon: 'settings',
       title: 'Automotive & IT',
-      text: 'Erfahrung in der Automobilindustrie — von führenden Herstellern über deren Zulieferer bis zu Produktteams — sowie in der IT-Industrie. Wir kennen komplexe, regulierte Umgebungen ebenso wie moderne Softwareteams.',
+      text: 'Erfahrung in der Automobilindustrie — von führenden Herstellern über deren Zulieferer bis zu Produktteams — sowie in der IT-Industrie. Wir kennen komplexe, regulierte Umgebungen ebenso wie moderne Softwareteams — und arbeiten in internationalen Teams, auf Deutsch wie Englisch.',
     },
     {
       icon: 'zap',
@@ -133,7 +132,7 @@ export const site = {
     {
       step: '01',
       title: 'Verstehen',
-      text: 'Ein kurzes, unverbindliches Gespräch: Ihre Ziele, Ihr Ist-Zustand, Ihre Schmerzpunkte.',
+      text: 'Ein kurzes, unverbindliches Gespräch: Ihre Ziele, Ihre Anforderungen, Ihr Ist-Zustand.',
     },
     {
       step: '02',
@@ -147,8 +146,8 @@ export const site = {
     },
     {
       step: '04',
-      title: 'Weiterbauen',
-      text: 'Optionale Betreuung und Weiterentwicklung, damit nichts aus dem Blick gerät.',
+      title: 'Betreuen',
+      text: 'Optionale Wartung, Betreuung und Weiterentwicklung, damit nichts aus dem Blick gerät.',
     },
   ] as ProcessStep[],
 
@@ -198,7 +197,7 @@ export const site = {
     {
       q: 'Mit welchen Technologien arbeiten Sie?',
       a:
-        'Frontend (Angular, Vue.js), Backends in Java und Kotlin, APIs, Cloud (AWS) und KI zur Prozessoptimierung — mit Claude oder lokalen Modellen, je nach Anforderung.',
+        'Frontend (Angular, Vue.js), Backends in Java und Kotlin, APIs, Cloud (AWS) und agentische KI zur Prozessoptimierung — mit Claude oder lokalen Modellen, je nach Anforderung.',
     },
   ] as Faq[],
 
@@ -302,12 +301,12 @@ export const services: Service[] = [
   {
     id: 'ki',
     icon: 'sparkles',
-    title: 'KI & Prozessoptimierung',
-    tagline: 'Prozesse mit KI smarter machen',
+    title: 'Agentische KI & Prozessoptimierung',
+    tagline: 'Prozesse mit agentischer KI smarter machen',
     description:
-      'Wir nutzen KI, um Ihre Prozesse effizienter zu machen — von der Automatisierung wiederkehrender Aufgaben bis zu intelligenten Assistenten, die im Alltag arbeiten.',
+      'Wir nutzen agentische KI, um Ihre Prozesse effizienter zu machen — von der Automatisierung wiederkehrender Aufgaben bis zu intelligenten Assistenten, die im Alltag arbeiten.',
     bullets: [
-      'Prozessoptimierung mit KI',
+      'Prozessoptimierung mit agentischer KI',
       'Claude & lokale Modelle (LLM, RAG)',
       'Workflow-Automatisierung & Assistenten',
       'Beratung zu Tools, Risiken & Datenschutz',
@@ -330,10 +329,10 @@ export const services: Service[] = [
   {
     id: 'cloud',
     icon: 'cloud',
-    title: 'Cloud & DevOps',
-    tagline: 'Stabil, skalierbar, kosteneffizient',
+    title: 'Infrastructure & CI/CD',
+    tagline: 'Pipelines & Betrieb, die im Hintergrund laufen',
     description:
-      'Infrastruktur, die mitwächst — Deployment, Automatisierung und Betrieb, die im Hintergrund laufen.',
+      'Wir bauen Infrastruktur, die mitwächst: von der Pipeline über das Deployment bis zum Betrieb — stabil, skalierbar und kosteneffizient.',
     bullets: [
       'AWS — Deployment & Betrieb',
       'CI/CD & Infrastructure-as-Code',
@@ -343,11 +342,12 @@ export const services: Service[] = [
   {
     id: 'beratung',
     icon: 'compass',
-    title: 'IT-Beratung & Architektur',
+    title: 'Beratung & Anforderungsklärung',
     tagline: 'Richtige Entscheidungen, klar begründet',
     description:
       'Wir klären, was sinnvoll ist — unabhängig, praxisnah und auf Ihre Ziele abgestimmt.',
     bullets: [
+      'Anforderungsklärung & Workshops',
       'Audits & Gap-Analyse',
       'Roadmaps & Prioritäten',
       'Vendor- & Lizenzberatung',

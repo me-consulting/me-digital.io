@@ -2,7 +2,6 @@
 <section class="hero">
   <div class="container hero__inner">
     <div class="hero__copy">
-      <span class="eyebrow">{{ site.hero.eyebrow }}</span>
       <h1>{{ site.hero.headline }}</h1>
       <p class="hero__sub">{{ site.hero.sub }}</p>
       <div class="hero__actions">
@@ -28,7 +27,6 @@
 <section class="section" reveal>
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">Warum ME Digital</span>
       <h2 class="section-title">IT, die sich lohnt</h2>
       <p class="section-lead">
         Wir halten es einfach, sicher und auf Ihre Ziele ausgerichtet — damit Technik ein
@@ -38,8 +36,10 @@
     <div class="grid grid--2">
       @for (v of site.valueProps; track v.title) {
         <article class="card">
-          <div class="card__icon"><app-icon [name]="v.icon" /></div>
-          <h3 class="card__title">{{ v.title }}</h3>
+          <div class="card__head">
+            <app-icon class="card__icon" [name]="v.icon" />
+            <h3 class="card__title">{{ v.title }}</h3>
+          </div>
           <p>{{ v.text }}</p>
         </article>
       }
@@ -51,7 +51,6 @@
 <section class="section section--alt" reveal>
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">Leistungen</span>
       <h2 class="section-title">Was wir für Sie tun</h2>
       <p class="section-lead">
         Vom Einzelprojekt bis zur laufenden Betreuung — hier liefern wir den größten Mehrwert.
@@ -60,8 +59,10 @@
     <div class="grid grid--3">
       @for (s of services; track s.id) {
         <article class="card card--service">
-          <div class="card__icon"><app-icon [name]="s.icon" /></div>
-          <h3 class="card__title">{{ s.title }}</h3>
+          <div class="card__head">
+            <app-icon class="card__icon" [name]="s.icon" />
+            <h3 class="card__title">{{ s.title }}</h3>
+          </div>
           @if (s.focus) {
             <span class="badge badge--focus">Fokus</span>
           }
@@ -70,8 +71,10 @@
         </article>
       }
       <a class="card card--cta" routerLink="/contact">
-        <div class="card__icon"><app-icon name="message" /></div>
-        <h3 class="card__title">Ihr Projekt ist einzigartig</h3>
+        <div class="card__head">
+          <app-icon class="card__icon" name="message" />
+          <h3 class="card__title">Ihr Projekt ist einzigartig</h3>
+        </div>
         <p class="card__tagline">Maßgeschneidert, nicht von der Stange</p>
         <p>Sprechen wir über Ihre Anforderungen — das erste Gespräch ist kostenlos.</p>
       </a>
@@ -86,7 +89,6 @@
 <section class="section" reveal>
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">So arbeiten wir</span>
       <h2 class="section-title">Ein klarer, risikoarmer Weg</h2>
       <p class="section-lead">Kein Nebel, kein Lock-in. Sie wissen immer, was passiert und warum.</p>
     </div>
@@ -119,7 +121,6 @@
   <section class="section section--alt">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Referenzen</span>
         <h2 class="section-title">Was Kunden sagen</h2>
       </div>
       <div class="grid grid--3">
@@ -141,7 +142,6 @@
 <section class="section" reveal>
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">FAQ</span>
       <h2 class="section-title">Häufige Fragen</h2>
     </div>
     <div class="faq-list">

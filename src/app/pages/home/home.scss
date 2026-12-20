@@ -85,15 +85,20 @@
 }
 
 /* ---------- Cards / tagline ---------- */
-.card__icon {
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--brand) 12%, transparent);
-  color: var(--brand);
-  margin-bottom: 1.1rem;
+/* Icon sits IN FLOW beside the heading — the rounded-square tile above the
+   title is the universal AI feature-card tell, so it's gone. */
+.card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.6rem;
+}
+.card__head .card__title {
+  margin: 0;
+}
+.card__head .icon__svg {
+  width: 1.6rem;
+  height: 1.6rem;
 }
 .card__tagline {
   font-weight: 600;
@@ -108,14 +113,13 @@
   border-color: transparent;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /* Content sits at the top like the other cards (was vertically centered). */
   text-decoration: none;
 }
 .card--cta:hover {
   text-decoration: none;
 }
 .card--cta .card__icon {
-  background: var(--on-dark-chip);
   color: var(--on-dark);
 }
 .card--cta .card__title {

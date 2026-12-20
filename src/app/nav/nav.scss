@@ -20,6 +20,9 @@
   align-items: center;
   justify-content: space-between;
   height: 68px;
+  /* Vertical inset: bar content must never sit flush against the
+     border/background edge (the cramped-padding tell). */
+  padding: 0.85rem 1.25rem;
 }
 
 .nav__brand {

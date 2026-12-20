@@ -50,3 +50,8 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Agent/harness directories (Impeccable skill install etc.) — not part of the site
+/.hermes/
+/.opencode/
+/.pi/

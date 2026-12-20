@@ -6,7 +6,6 @@ import { site } from '../../content';
   template: `
     <section class="page">
       <div class="container page__head">
-        <span class="eyebrow">Rechtliches</span>
         <h1>Datenschutzerklärung</h1>
       </div>
 
